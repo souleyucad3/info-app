@@ -5,7 +5,7 @@
  */
 
 $host = 'localhost';
-$dbname = 'mglsi_news';
+$dbname = 'infoactu';
 $user = 'root';
 $pass = '';
 

@@ -1,6 +1,6 @@
-# Info Actu — Version 1 (HTML / CSS / JS / PHP)
+# Info Actu — Version 2 (MVC PHP)
 
-Application d'actualités développée en PHP procédural (sans framework), première étape avant une architecture MVC.
+Application d'actualités refactorisée en MVC tout en conservant le design, les pages et l'identité visuelle de la version précédente.
 
 ## Identité visuelle
 
@@ -22,6 +22,11 @@ infoactu_app/
 ├── config.php                # Connexion PDO à la base de données
 ├── index.php                 # Accueil : article vedette + reste de l'actualité
 ├── article.php                # Page de détail d'un article
+├── app/
+│   ├── bootstrap.php         # Chargement automatique + initialisation commune
+│   ├── Controllers/          # Contrôleurs MVC
+│   └── Models/               # Accès aux données (articles, catégories)
+├── views/                    # Vues HTML conservant le design d'origine
 ├── includes/
 │   ├── header.php            # Bandeau + navigation par rubriques
 │   ├── footer.php            # Pied de page
@@ -66,11 +71,6 @@ infoactu_app/
 - Toutes les données proviennent de la base MySQL (aucune donnée codée en dur).
 - La suppression d'une rubrique encore utilisée par des articles est bloquée
   grâce à la contrainte de clé étrangère (message d'erreur affiché à l'utilisateur).
-
-## Organisation Git prévue
-
-- Branche `v1` : cette version (HTML/CSS/JS/PHP procédural).
-- Branches `v2`, `v3`, ... : évolutions futures vers une architecture MVC.
 
 ## Pistes d'évolution pour les versions suivantes
 

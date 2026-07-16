@@ -4,7 +4,7 @@
 <footer class="pied-page">
     <div class="conteneur pied-contenu">
         <p class="pied-logo">Info<span class="logo-accent">Actu</span></p>
-        <p class="pied-texte">Édité à Dakar. Version 1 — projet fil rouge (HTML / CSS / JS / PHP).</p>
+        <p class="pied-texte"></p>
     </div>
 </footer>
 

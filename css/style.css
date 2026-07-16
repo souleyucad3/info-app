@@ -1,0 +1,639 @@
+/* =========================================================
+   Info Actu — jetons de design
+   ========================================================= */
+:root {
+    --encre: #1C2B45;
+    --encre-clair: #2E4066;
+    --papier: #F3EEE1;
+    --papier-carte: #FBF8F0;
+    --sable: #DAD0B8;
+    --or: #B9821F;
+    --terre: #A3452B;
+    --petrole: #2E6B5E;
+    --texte: #22201B;
+    --texte-attenue: #6B6455;
+    --rayon: 3px;
+    --ombre: 0 1px 2px rgba(28, 43, 69, 0.06);
+}
+
+/* Couleur d'accent par rubrique — assignée dynamiquement en PHP,
+   pas figée sur un nom de catégorie précis */
+.tag-un      { --tag: var(--encre); }
+.tag-deux    { --tag: var(--terre); }
+.tag-trois   { --tag: var(--or); }
+.tag-quatre  { --tag: var(--petrole); }
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    * {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+body {
+    margin: 0;
+    background-color: var(--papier);
+    color: var(--texte);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--or);
+    outline-offset: 2px;
+}
+
+.conteneur {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* =========================================================
+   Bandeau (masthead)
+   ========================================================= */
+.bandeau {
+    background-color: var(--encre);
+    color: #EDE8D8;
+}
+
+.bandeau-haut {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 24px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #A9B2C6;
+    border-bottom: 1px solid rgba(237, 232, 216, 0.12);
+}
+
+.bandeau-baseline {
+    font-style: italic;
+    font-family: "Fraunces", serif;
+    text-transform: none;
+    letter-spacing: 0;
+    color: #C7CEDC;
+}
+
+.bandeau-logo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 18px 24px 20px;
+}
+
+.logo {
+    font-family: "Fraunces", serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 2rem;
+    color: #F7F3E6;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+}
+
+.logo-accent {
+    color: var(--or);
+}
+
+.bandeau-outils {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.lien-outil {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #C7CEDC;
+    text-decoration: none;
+}
+
+.lien-outil:hover {
+    color: #F7F3E6;
+}
+
+/* Double filet façon "Une" de journal, entre le bandeau et les rubriques */
+.rubriques {
+    border-top: 3px solid #C7CEDC;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.35);
+    background-color: var(--encre);
+}
+
+.rubriques-liste {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 0;
+}
+
+.rubrique-lien {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #C7CEDC;
+    text-decoration: none;
+    padding: 12px 14px;
+    border-bottom: 2px solid transparent;
+    display: inline-block;
+}
+
+.rubrique-lien:hover {
+    color: #F7F3E6;
+}
+
+.rubrique-lien.rubrique-active {
+    color: #F7F3E6;
+    font-weight: 600;
+    border-bottom-color: var(--tag, var(--or));
+}
+
+/* =========================================================
+   Boutons
+   ========================================================= */
+.bouton {
+    display: inline-block;
+    padding: 9px 18px;
+    border-radius: var(--rayon);
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 0.88rem;
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.bouton:hover {
+    opacity: 0.92;
+}
+
+.bouton-primaire {
+    background-color: var(--or);
+    color: #21170A;
+}
+
+.bouton-secondaire {
+    background-color: transparent;
+    color: var(--encre);
+    border-color: var(--sable);
+}
+
+.bouton-danger {
+    background-color: transparent;
+    color: var(--terre);
+    border-color: var(--terre);
+}
+
+/* =========================================================
+   Contenu principal
+   ========================================================= */
+.contenu-principal {
+    padding: 40px 24px 64px;
+    min-height: 55vh;
+}
+
+.fil-rubrique {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--texte-attenue);
+    margin-bottom: 24px;
+}
+
+.fil-rubrique a {
+    color: var(--encre);
+    text-decoration: none;
+}
+
+.fil-rubrique a:hover {
+    text-decoration: underline;
+}
+
+.message-vide {
+    color: var(--texte-attenue);
+    font-style: italic;
+}
+
+/* Petit tag carré de couleur pour désigner une rubrique */
+.tag-categorie {
+    display: inline-block;
+    background-color: var(--tag, var(--encre));
+    color: #FBF8F0;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 8px;
+    border-radius: 2px;
+}
+
+/* =========================================================
+   Article vedette ("la Une")
+   ========================================================= */
+.une {
+    background-color: var(--papier-carte);
+    border-top: 6px solid var(--tag, var(--encre));
+    padding: 36px 40px;
+    margin-bottom: 48px;
+    box-shadow: var(--ombre);
+}
+
+.une-dateline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 16px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.8rem;
+    color: var(--texte-attenue);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.une-titre {
+    font-family: "Fraunces", serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 2.4rem;
+    line-height: 1.15;
+    margin: 0 0 16px;
+}
+
+.une-titre a {
+    text-decoration: none;
+    color: var(--encre);
+}
+
+.une-titre a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--tag, var(--or));
+}
+
+.une-accroche {
+    font-size: 1.12rem;
+    color: #40392E;
+    max-width: 62ch;
+    margin: 0 0 18px;
+}
+
+.une-lien {
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--tag, var(--encre));
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
+}
+
+.titre-section {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--texte-attenue);
+    border-bottom: 1px solid var(--sable);
+    padding-bottom: 10px;
+    margin: 0 0 24px;
+}
+
+/* =========================================================
+   Grille d'articles
+   ========================================================= */
+.grille-articles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 28px;
+}
+
+.carte-article {
+    border-top: 2px solid var(--tag, var(--sable));
+    padding-top: 16px;
+    transition: transform 0.15s ease;
+}
+
+.carte-article:hover {
+    transform: translateY(-3px);
+}
+
+.carte-dateline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 10px;
+}
+
+.carte-date {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    color: var(--texte-attenue);
+}
+
+.carte-article h3 {
+    font-family: "Fraunces", serif;
+    font-weight: 600;
+    font-size: 1.2rem;
+    line-height: 1.3;
+    margin: 0 0 8px;
+}
+
+.carte-article h3 a {
+    text-decoration: none;
+    color: var(--texte);
+}
+
+.carte-article h3 a:hover {
+    text-decoration: underline;
+}
+
+.carte-extrait {
+    color: #4A4335;
+    font-size: 0.95rem;
+    margin: 0 0 10px;
+}
+
+.lien-lire-plus {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--tag, var(--encre));
+}
+
+.lien-lire-plus:hover {
+    text-decoration: underline;
+}
+
+/* =========================================================
+   Détail d'un article
+   ========================================================= */
+.detail-article {
+    background-color: var(--papier-carte);
+    border-top: 6px solid var(--tag, var(--encre));
+    padding: 40px 48px 44px;
+    max-width: 760px;
+    margin: 0 auto;
+    box-shadow: var(--ombre);
+}
+
+.detail-dateline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 18px;
+}
+
+.detail-date {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.8rem;
+    color: var(--texte-attenue);
+}
+
+.detail-titre {
+    font-family: "Fraunces", serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 2.1rem;
+    line-height: 1.2;
+    margin: 0 0 26px;
+    color: var(--encre);
+}
+
+.corps-article {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #302B21;
+}
+
+.corps-article p {
+    margin: 0 0 18px;
+}
+
+.lettrine {
+    float: left;
+    font-family: "Fraunces", serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 4.2rem;
+    line-height: 0.78;
+    padding: 4px 10px 0 0;
+    color: var(--tag, var(--encre));
+}
+
+.actions-article {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--sable);
+    display: flex;
+    gap: 10px;
+}
+
+/* =========================================================
+   Formulaires (admin)
+   ========================================================= */
+.entete-page {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.entete-page h1,
+.contenu-principal > h1 {
+    font-family: "Fraunces", serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.8rem;
+    margin: 0;
+    color: var(--encre);
+}
+
+.formulaire {
+    max-width: 620px;
+    background-color: var(--papier-carte);
+    border: 1px solid var(--sable);
+    border-radius: var(--rayon);
+    padding: 28px 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+.formulaire label {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--texte-attenue);
+    margin-top: 18px;
+    margin-bottom: 8px;
+}
+
+.formulaire input,
+.formulaire select,
+.formulaire textarea {
+    padding: 10px 12px;
+    border: 1px solid var(--sable);
+    border-radius: var(--rayon);
+    font-size: 1rem;
+    font-family: "Inter", sans-serif;
+    background-color: #fff;
+    color: var(--texte);
+}
+
+.formulaire input:focus,
+.formulaire select:focus,
+.formulaire textarea:focus {
+    border-color: var(--encre);
+}
+
+.compteur-caracteres {
+    display: block;
+    margin-top: 6px;
+    color: var(--texte-attenue);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+}
+
+.actions-formulaire {
+    margin-top: 24px;
+    display: flex;
+    gap: 10px;
+}
+
+/* Alertes */
+.alerte {
+    padding: 14px 18px;
+    border-radius: var(--rayon);
+    margin-bottom: 22px;
+    font-size: 0.92rem;
+}
+
+.alerte-erreur {
+    background-color: #F3DDD5;
+    color: #7A2E1B;
+    border: 1px solid #E0B6A5;
+}
+
+.alerte ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+/* Tableau admin */
+.tableau-admin {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--papier-carte);
+    border: 1px solid var(--sable);
+}
+
+.tableau-admin th,
+.tableau-admin td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--sable);
+}
+
+.tableau-admin th {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--texte-attenue);
+    background-color: #EDE6D2;
+}
+
+.colonne-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* =========================================================
+   Pied de page
+   ========================================================= */
+.pied-page {
+    background-color: var(--encre);
+    color: #A9B2C6;
+    padding: 26px 0;
+}
+
+.pied-contenu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pied-logo {
+    font-family: "Fraunces", serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #F7F3E6;
+    margin: 0;
+}
+
+.pied-texte {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0;
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 640px) {
+    .une {
+        padding: 26px 22px;
+    }
+
+    .une-titre {
+        font-size: 1.7rem;
+    }
+
+    .detail-article {
+        padding: 28px 22px 32px;
+    }
+
+    .detail-titre {
+        font-size: 1.5rem;
+    }
+
+    .lettrine {
+        font-size: 3rem;
+    }
+
+    .bandeau-logo {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

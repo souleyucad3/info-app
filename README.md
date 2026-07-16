@@ -72,6 +72,26 @@ infoactu_app/
 - La suppression d'une rubrique encore utilisée par des articles est bloquée
   grâce à la contrainte de clé étrangère (message d'erreur affiché à l'utilisateur).
 
+## Basculer entre les versions
+
+Le projet est désormais organisé en deux versions Git distinctes :
+
+- `v1` : version procédurale d'origine.
+- `v2` : version MVC conservant le même design.
+
+Pour passer de l'une à l'autre en local :
+
+```bash
+git checkout v1
+git checkout v2
+```
+
+Si vous voulez repartir d'un état propre après le changement de version, pensez à vérifier le statut avec :
+
+```bash
+git status
+```
+
 ## Pistes d'évolution pour les versions suivantes
 
 - Séparer clairement les couches Modèle / Vue / Contrôleur.

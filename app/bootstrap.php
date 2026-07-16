@@ -7,6 +7,8 @@ if (!defined('APP_ROOT')) {
 require_once APP_ROOT . '/config.php';
 require_once APP_ROOT . '/includes/fonctions.php';
 
+$GLOBALS['pdo'] = $pdo;
+
 spl_autoload_register(function ($class) {
     $prefix = 'App\\';
     if (strncmp($class, $prefix, strlen($prefix)) !== 0) {

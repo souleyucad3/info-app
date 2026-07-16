@@ -1,8 +1,8 @@
 <?php
-require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/fonctions.php';
 
-$listeCategories = recupererCategories($pdo);
+$pdo = $GLOBALS['pdo'] ?? null;
+$listeCategories = $pdo instanceof PDO ? recupererCategories($pdo) : [];
 $prefixe = isset($sousDossier) ? '../' : '';
 
 // Petite mise en forme de la date du jour, façon dateline de presse
